@@ -1,0 +1,50 @@
+# bromodomain-water-data
+
+Simulation data and analysis scripts for a water-placement benchmark on bromodomain and BTK
+crystal structures, run with BMOC grand-canonical water simulations.
+
+> **Status: being populated.** The folders below are in place; snapshot files and scripts are
+> being added. Check back, or watch the repository for updates.
+
+## Contents
+
+- **18 PDB entries:** bromodomains (BRD4 BD1: 5I80, 5I88; BRD9: 5I40, 5I7X, 5I7Y, 6BQA;
+  TAF1 BD2: 5I1Q, 5I29, 6BQD) and BTK (5VFI, 6AUA, 6AUB, 6BIK, 6BKE, 6BKH, 6BKW, 6BLN, 6EP9).
+- **Two cases per entry:** `holo` (protein with its ligand) and `apo` (the same coordinates
+  with the ligand removed). That makes 36 cases.
+- **30 independent replicates per case.** Each replicate anneals the water chemical potential
+  (B') down a schedule and writes one snapshot file per B' set.
+
+## Layout
+
+```
+data/
+  <PDB>_<holo|apo>/          one folder per case, e.g. 5I80_holo
+    water, water_2 ... water_30/       one folder per replicate
+      <name>-<set>.snap.zst            BMOC snapshot file for one B' set (zstd-compressed)
+scripts/                     Python analysis scripts
+```
+
+### Snapshot files
+
+The files keep the BMOC snapshot format (version 20). The `parameters` line on line 2 gives the
+set's B' as `B`. Each `snapshot` frame lists one water per line: type, position (x y z, Å, in the
+deposited PDB frame), orientation, and energy terms. Two reductions were made for publication:
+
+- **Solute removed:** the protein (and ligand) block is not included. Use the PDB entry.
+- **Analysis region only:** each frame keeps only the waters within 9.4 Å of any heavy atom of
+  the holo entry's ligand. This is the analysis region (8 Å) plus the site radius (1.4 Å), so
+  every water the analysis can count is kept. Apo cases use the holo ligand's coordinates.
+  Each frame's `nFragments` count is rewritten to the number of waters kept. The original
+  whole-box counts are recorded per replicate.
+
+Read the files with `zstd -dc`, or with the readers in `scripts/`, which accept `.snap.zst`
+directly. The files are stored with [Git LFS](https://git-lfs.com/): install it before cloning,
+or set `GIT_LFS_SKIP_SMUDGE=1` to clone the scripts without the data.
+
+## License
+
+- Code in `scripts/`: [MIT](LICENSE).
+- Data in `data/`: [Creative Commons Attribution 4.0 International (CC BY 4.0)](data/LICENSE).
+
+© 2026 Conifer Point Pharmaceuticals, LLC.
