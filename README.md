@@ -23,6 +23,7 @@ data/
     water, water_2 ... water_30/       one folder per replicate
       <name>-<set>.snap.zst            BMOC snapshot file for one B' set (zstd-compressed)
       frame_counts.tsv                 per-frame water counts before and after reduction
+    <case>-solute.snap                 prepared structure (protein, ligand, crystal waters)
 scripts/                     Python analysis scripts
 ```
 
@@ -32,7 +33,8 @@ The files keep the BMOC snapshot format (version 20). The `parameters` line on l
 set's B' as `B`. Each `snapshot` frame lists one water per line: type, position (x y z, Å, in the
 deposited PDB frame), orientation, and energy terms. Two reductions were made for publication:
 
-- **Solute removed:** the protein (and ligand) block is not included. Use the PDB entry.
+- **Solute moved to its own file:** the frames hold waters only. Each case's solute is in
+  `<case>-solute.snap` (see below).
 - **Analysis region only:** each frame keeps only the waters within 9.4 Å of any heavy atom of
   the holo entry's ligand. This is the analysis region (8 Å) plus the site radius (1.4 Å), so
   every water the analysis can count is kept. Apo cases use the holo ligand's coordinates.
@@ -40,8 +42,25 @@ deposited PDB frame), orientation, and energy terms. Two reductions were made fo
   whole-box counts are in each replicate's `frame_counts.tsv` (set, step, waters in the whole
   box, waters kept).
 
-Read the files with `zstd -dc`, or with the readers in `scripts/`, which accept `.snap.zst`
-directly. The files are stored with [Git LFS](https://git-lfs.com/): install it before cloning,
+### Solute files
+
+`data/<case>/<case>-solute.snap` is the structure as prepared for simulation, in the same snapshot
+format with no frames (`nTotalSnapshots 0`, `nBaseFragments 0`). Every solute atom of the simulation
+is in it with exactly the coordinates the simulation used (checked atom by atom against the
+simulation snapshots for all 36 cases), so use it rather than the PDB entry. It also holds entries
+that were **not** part of the simulated solute:
+
+- the crystallographic waters (`HOH`), kept as a reference for the placement tests;
+- in `apo` cases, the ligand (apo and holo cases share one prepared file; the apo simulation
+  had no ligand);
+- crystallization additives: sulfate (`SO4_*`) in 6BKE and 6BKH, `FPZ` in 6BKW;
+- chain B of 6BQD (only chain A was simulated).
+
+The simulated solute is chain A protein, plus the ligand in `holo` cases and, for 5I29, the
+Ca²⁺ ion.
+
+Read the `.snap.zst` files with `zstd -dc`, or with the readers in `scripts/`, which accept `.snap.zst`
+directly. They are stored with [Git LFS](https://git-lfs.com/): install it before cloning,
 or set `GIT_LFS_SKIP_SMUDGE=1` to clone the scripts without the data.
 
 ## License
