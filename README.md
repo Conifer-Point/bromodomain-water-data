@@ -22,6 +22,7 @@ data/
   <PDB>_<holo|apo>/          one folder per case, e.g. 5I80_holo
     water, water_2 ... water_30/       one folder per replicate
       <name>-<set>.snap.zst            BMOC snapshot file for one B' set (zstd-compressed)
+      frame_counts.tsv                 per-frame water counts before and after reduction
 scripts/                     Python analysis scripts
 ```
 
@@ -36,7 +37,8 @@ deposited PDB frame), orientation, and energy terms. Two reductions were made fo
   the holo entry's ligand. This is the analysis region (8 Å) plus the site radius (1.4 Å), so
   every water the analysis can count is kept. Apo cases use the holo ligand's coordinates.
   Each frame's `nFragments` count is rewritten to the number of waters kept. The original
-  whole-box counts are recorded per replicate.
+  whole-box counts are in each replicate's `frame_counts.tsv` (set, step, waters in the whole
+  box, waters kept).
 
 Read the files with `zstd -dc`, or with the readers in `scripts/`, which accept `.snap.zst`
 directly. The files are stored with [Git LFS](https://git-lfs.com/): install it before cloning,
@@ -47,4 +49,4 @@ or set `GIT_LFS_SKIP_SMUDGE=1` to clone the scripts without the data.
 - Code in `scripts/`: [MIT](LICENSE).
 - Data in `data/`: [Creative Commons Attribution 4.0 International (CC BY 4.0)](data/LICENSE).
 
-© 2026 Conifer Point Pharmaceuticals, LLC.
+© 2026 Conifer Point Pharmaceuticals.
