@@ -3,8 +3,7 @@
 Simulation data and analysis scripts for a water-placement benchmark on bromodomain and BTK
 crystal structures, run with BMOC grand-canonical water simulations.
 
-> **Status: being populated.** The folders below are in place; snapshot files and scripts are
-> being added. Check back, or watch the repository for updates.
+> **Status:** all snapshot data are in place. The analysis scripts are being added to `scripts/`.
 
 ## Contents
 
@@ -41,6 +40,20 @@ deposited PDB frame), orientation, and energy terms. Two reductions were made fo
   Each frame's `nFragments` count is rewritten to the number of waters kept. The original
   whole-box counts are in each replicate's `frame_counts.tsv` (set, step, waters in the whole
   box, waters kept).
+
+### Truncated originals
+
+Six of the 75,515 original snapshot files end partway through their last frame (the run stopped while
+writing it). The published versions keep only the complete frames:
+
+| Case | Replicate | Set file | Frames kept |
+|---|---|---|---|
+| 5I29_holo | water_18 | V2425_H2O_18-48 | 46 of 47 |
+| 6BIK_holo | water_27 | V2435_H2O_27-5 | 50 of 51 |
+| 6BKE_apo | water_15 | V2438_H2O_15-56 | 50 of 51 |
+| 6BKW_apo | water_20 | V2442_H2O_20-19 | 50 of 51 |
+| 6BQA_holo | water_25 | V2423_H2O_25-51 | 33 of 34 |
+| 6EP9_apo | water_2 | V2446_H2O_2-30 | 50 of 51 |
 
 ### Solute files
 
