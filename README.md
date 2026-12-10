@@ -3,7 +3,8 @@
 Simulation data and analysis scripts for a water-placement benchmark on bromodomain and BTK
 crystal structures, run with BMOC grand-canonical water simulations.
 
-> **Status:** all snapshot data are in place. The analysis scripts are being added to `scripts/`.
+> **Status:** complete: snapshot data, structure-preparation and analysis scripts. See
+> [`scripts/README.md`](scripts/README.md) to reproduce the analysis.
 
 ## Contents
 
@@ -23,7 +24,7 @@ data/
       <name>-<set>.snap.zst            BMOC snapshot file for one B' set (zstd-compressed)
       frame_counts.tsv                 per-frame water counts before and after reduction
     <case>-solute.snap                 prepared structure (protein, ligand, crystal waters)
-scripts/                     Python analysis scripts
+scripts/                     structure preparation, snapshot reduction and analysis (scripts/README.md)
 ```
 
 ### Snapshot files
@@ -78,7 +79,9 @@ or set `GIT_LFS_SKIP_SMUDGE=1` to clone the scripts without the data.
 
 ## License
 
-- Code in `scripts/`: [MIT](LICENSE).
+- Code in `scripts/`: [MIT](LICENSE). The deposited structures in `scripts/inputs/structures/`
+  are from the wwPDB, and the pIC50 values in `scripts/inputs/reference_lukac2021.tsv` are from
+  Lukac et al. (2021).
 - Data in `data/`: [Creative Commons Attribution 4.0 International (CC BY 4.0)](data/LICENSE).
 
 © 2026 Conifer Point Pharmaceuticals.

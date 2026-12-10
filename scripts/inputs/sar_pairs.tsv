@@ -1,0 +1,13 @@
+# SAR pairs A->B with explicit PDB IDs (Lukac compound numbering; see reference_lukac2021.tsv for the 10-13 mapping decision).
+target	cpd_A	cpd_B	pdb_A	pdb_B	paper_statement
+BRD4_1	2	4	5I80	5I88	4 displaces water #4; waters #0 and #3 rearrange; affinity drops
+TAF1_2	2	4	5I29	6BQD	4 displaces waters #3 and #4; water #0 shifts; potency decreases
+TAF1_2	4	5	6BQD	5I1Q	5 re-establishes the water network; potency recovers
+BRD9	1	2	5I40	5I7X	fragment-to-lead growth
+BRD9	2	4	5I7X	5I7Y	same change as BRD4 2->4; potency maintained in BRD9
+BRD9	4	5	5I7Y	6BQA	
+BTK	6	7	6AUB	6BIK	water #6 shifts; #4 and #5 destabilise when #6 is displaced; minimal potency change
+BTK	8	9	6AUA	6EP9	9 (methylated pyridazinone) displaces water #1; potency loss
+BTK	10	11	6BKH	6BKE	longer substituent in 11: water #1 reorients, loses optimal interaction with #2; water #4 shifted
+BTK	12	13	6BLN	6BKW	13 (methylated pyridazinone) displaces water #1; potency loss
+BTK	6	14	6AUB	5VFI	

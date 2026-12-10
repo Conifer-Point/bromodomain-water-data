@@ -1,0 +1,20 @@
+#project	pdb	ligand	compound	keep_ions	name_mappings	protonate	note
+# BTK compound numbers follow the RCSB titles (Nittinger deposition). Lukac 2021 Table 2 swaps 10/11 and 12/13 IDs: map their pIC50/PIE by COMPOUND number, not PDB ID.
+BRD4_1	5I80	67B	2	-	-	no
+BRD4_1	5I88	69G	4	-	-	no	displaces water #4
+BRD9	5I40	67N	1	-	-	no	fragment
+BRD9	5I7X	67B	2	-	-	no	5I7Z in Table 1 is an error (Par-6 PDZ entry)
+BRD9	5I7Y	69G	4	-	-	no
+BRD9	6BQA	67C	5	-	-	no
+TAF1_2	5I29	67B	2	CA	-	no
+TAF1_2	6BQD	69G	4	-	-	no	displaces #3 and #4; chain A of A/B
+TAF1_2	5I1Q	67C	5	-	-	no	BMaps placed an extra water
+BTK	6AUB	BXM	6	-	-	no	compound 6 per Lukac 2021 Table 2
+BTK	6AUA	BXJ	8	-	-	no	ligand altloc A
+BTK	6BIK	DTJ	7	-	AMBER:OCS.481:A=CYM	no	water #6 dual occupancy (stripped)
+BTK	6BKE	DVJ	10	-	AMBER:OCS.481:A=CYM	yes	Ser538 altloc A
+BTK	6BKH	DVD	11	-	AMBER:OCS.481:A=CYM	yes
+BTK	6BKW	DXM	12	-	AMBER:OCS.481:A=CYM	no	FPZ (triphenylphosphine) additive stripped
+BTK	6BLN	DY4	13	-	AMBER:OCS.481:A=CYM	no
+BTK	6EP9	BNB	9	-	-	yes	compound 9 per Lukac 2021 Table 2
+BTK	5VFI	9AJ	14	-	-	no	GDC-0853 fenebrutinib; oxetanyl-piperazine pKa ~6.4 -> neutral; MODRES record flags the ligand

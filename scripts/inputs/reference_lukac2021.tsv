@@ -1,0 +1,24 @@
+# Lukac et al. 2021 J Comput Aided Mol Des 35:1025 (PMC8523014), Tables 1-2, as fetched 2026-10-13.
+# MAPPING DECISION 2026-10-13: structural check (scripts/analysis/displaced_waters.py) shows 6BKW's ligand displaces 6BLN's Thr474/Glu475
+# water (= the paper's 'compound 13 displaces water #1'), and 6BKE's ligand (DVJ, C28) is the longer one (= 'longer substituent in 11').
+# So Lukac's PDB assignment is right and the RCSB titles carry the swap: 6BKH=10, 6BKE=11, 6BLN=12, 6BKW=13. pIC50 is mapped by lukac_pdb.
+# manifest_pdb = the entry our manifest (RCSB titles) assigns to that compound number; differs for 10-13.
+target	compound	lukac_pdb	manifest_pdb	pIC50	ligand_PIE_kcal	water_network_PIE_kcal	water_PIE_median
+BRD9	1	5I40	5I40	4.88	-70.7	-211.6	-41.8
+BRD9	2	5I7X	5I7X	6.63	-89.6	-221.1	-41.6
+BRD9	4	5I7Y	5I7Y	6.79	-95.6	-216.4	-40.0
+BRD9	5	6BQA	6BQA	5.85	-95.7	-217.4	-40.0
+BRD4_1	2	5I80	5I80	7.03	-80.7	-217.6	-41.0
+BRD4_1	4	5I88	5I88	6.33	-98.0	-134.6	-36.1
+TAF1_2	2	5I29	5I29	7.22	-118.5	-172.8	-36.2
+TAF1_2	4	6BQD	6BQD	6.38	-127.7	-108.1	-32.4
+TAF1_2	5	5I1Q	5I1Q	7.33	-128.5	-142.7	-37.6
+BTK	6	6AUB	6AUB	7.92	-149.0	-263.3	-35.9
+BTK	7	6BIK	6BIK	8.19	-184.5	-174.0	-30.1
+BTK	8	6AUA	6AUA	8.88	-169.9	-277.8	-36.2
+BTK	9	6EP9	6EP9	6.83	-150.3	-214.6	-37.2
+BTK	10	6BKH	6BKE	8.88	-200.1	-271.2	-33.9
+BTK	11	6BKE	6BKH	8.34	-206.3	-226.3	-33.5
+BTK	12	6BLN	6BKW	8.79	-164.4	-305.0	-40.7
+BTK	13	6BKW	6BLN	8.30	-159.0	-235.2	-32.3
+BTK	14	5VFI	5VFI	9.04	-189.9	-215.5	-34.7

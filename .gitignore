@@ -1,2 +1,5 @@
 *.tmp.zst
 *.tmp.zst.err
+__pycache__/
+*.pyc
+results/
